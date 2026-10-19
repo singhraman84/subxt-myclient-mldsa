@@ -34,6 +34,13 @@ Three variants of ML-DSA are integrated individually in Polkadot-sdk and hence t
 - **Build:**
 cargo build --release
 
+In case of build errors because of requirement of specific version of Rust, the build can be executed using a specific Rust version:
+
+WASM_BUILD_TOOLCHAIN=1.98.1 \
+WASM_BUILD_RUSTFLAGS="-C link-arg=--allow-undefined" \
+FORCE_WASM_BUILD=1 \
+cargo +1.98.1 build --release
+
 - **Run the node:**
 ./target/release/solochain-template-node --dev
 
